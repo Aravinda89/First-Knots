@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>First Knots</title>
-<meta name="claude:search" content="A beginner's tutorial for seven useful knots: figure-eight, square knot, clove hitch, round turn and two half hitches, taut-line hitch, bowline and sheet bend. Pick a job, watch the rope tie itself or drag a slider, and follow a picture for every step. Bold signal-flag blue with white rope drawings. Also called a knot guide, knot-tying how-to or rope guide.">
+<meta name="claude:search" content="A beginner's tutorial for seven useful knots: figure-eight, square knot, clove hitch, round turn and two half hitches, taut-line hitch, bowline and sheet bend. Look up which knot suits an occasion such as camping, boats, home and garden or hauling, watch the rope tie itself or drag a slider, and follow a picture for every step. Bold signal-flag blue with white rope drawings. Also called a knot guide, knot-tying how-to or rope guide.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <style>
 :root{color-scheme:light dark;
@@ -13,7 +13,6 @@
 --rope:#ffffff;--twist:#b9c4e6;--rope2:#ffd84a;--twist2:#cf9f10;--hot:#ff5b3d;--hottwist:#b82c10;--edge:#0a1a5c;--bar:#8eabf7;--barlo:#6d8de6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-stretch:118%;font-weight:850;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
 h1{font-size:clamp(36px,5.4vw,60px)}h2{font-size:clamp(30px,3.6vw,44px)}
@@ -30,6 +29,12 @@ nav a:last-child{border-bottom:1px solid #ffffff55}
 nav b{font-weight:750}nav a:hover b,nav a:hover span{text-decoration:underline;text-underline-offset:4px}
 
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.when{background:light-dark(#ffd84a,#16215a)}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:26px}
+.groups h3{font-size:23px;font-weight:800;padding-bottom:10px}
+.groups a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,10.5em);gap:18px;padding:12px 0;border-top:1px solid light-dark(#0c1a4d59,#ffffff40);color:inherit;text-decoration:none}
+.groups strong{display:block;font-weight:700;line-height:1.35}.groups b{font-weight:800;line-height:1.35;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.groups a:hover b{text-decoration-thickness:3px}
 .words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:26px}
 .words figure{margin:0}.words svg{background:var(--field);margin-bottom:12px}
 .words p,.lead{color:var(--soft)}.lead{margin-top:12px;max-width:62ch}
@@ -64,9 +69,8 @@ footer h3{margin-bottom:4px}
 .safe{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff55;max-width:70ch;font-weight:600}
 
 @media(min-width:900px){.knot:nth-of-type(even) .stage{order:2}.knot:nth-of-type(even) .tell{padding-inline:max(5vw,16px) clamp(16px,4vw,56px);justify-self:end}}
-@media(max-width:899px){.knot{grid-template-columns:minmax(0,1fr)}.stage>div{position:static;min-height:0}.stage svg{max-height:70vh}.tell{max-width:none;padding-inline:max(5vw,16px)}.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){header{grid-template-columns:minmax(0,1fr)}header>div{padding-inline:max(5vw,16px)}header svg{min-height:0;height:300px;order:-1}footer .grid{grid-template-columns:minmax(0,1fr);gap:20px}li button{grid-template-columns:118px minmax(0,1fr);gap:14px}dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:899px){.knot{grid-template-columns:minmax(0,1fr)}.stage>div{position:static;min-height:0}.stage svg{max-height:70vh}.tell{max-width:none;padding-inline:max(5vw,16px)}.words{grid-template-columns:repeat(2,minmax(0,1fr))}.groups{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.groups a{grid-template-columns:minmax(0,1fr);gap:4px}header{grid-template-columns:minmax(0,1fr)}header>div{padding-inline:max(5vw,16px)}header svg{min-height:0;height:300px;order:-1}footer .grid{grid-template-columns:minmax(0,1fr);gap:20px}li button{grid-template-columns:118px minmax(0,1fr);gap:14px}dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:0}}
 </style>
 </head>
 <body>
@@ -78,6 +82,11 @@ footer h3{margin-bottom:4px}
   </div>
   <svg id="hero" viewBox="25 -10 420 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A finished bowline, tied in white rope"></svg>
 </header>
+
+<div class="band when">
+  <h2>Which knot for which occasion?</h2>
+  <div class="groups" id="when"></div>
+</div>
 
 <div class="band">
   <h2>Four words to learn first</h2>
@@ -113,7 +122,7 @@ const KNOTS = [
     ['Wrap behind','Take the end round behind the standing part and back up to the front.'],
     ['Go through the loop','Pass the end over the edge of the first loop, down through it, and out the far side.'],
     ['Pull it snug','Pull both ends. You should see a neat 8.']],
-  facts:[['Good for','Keeping a cord in a hood, a rope in a pulley, or a handle on a bucket.'],['Check it','Two even loops, with one end leaving each loop.'],['Watch out','If you skip the wrap behind, you get a plain overhand knot, which is smaller and jams harder.'],['To untie','Bend the two loops back and forth to loosen them.']] },
+  facts:[['Use it when','The end of a rope must not slip back through a hole, pulley or hood.'],['Skip it when','You need to fasten the rope to something. This knot only stops an end.'],['Check it','Two even loops, with one end leaving each loop.'],['Watch out','If you skip the wrap behind, you get a plain overhand knot, which is smaller and jams harder.'],['To untie','Bend the two loops back and forth to loosen them.']] },
 
 { id:'square-knot', name:'Square knot', job:'Tie up a parcel or bundle',
   about:'Also called a reef knot. It lies flat and ties two ends of the same cord.',
@@ -123,7 +132,7 @@ const KNOTS = [
     ['Tuck it under','Take white under yellow, then point both ends up. This is how you start a shoelace.'],
     ['Right over left','White is now on the right. Cross it back over yellow, then tuck it under.'],
     ['Pull it flat','Pull both strands on each side together.']],
-  facts:[['Good for','Parcels, bundles, bandages and shoelaces.'],['Check it','Each end lies beside its own rope. If the ends stick out sideways, it’s a granny knot: redo the second half.'],['Watch out','Never use it to join two ropes that will carry a load. It can roll open. Use a sheet bend.'],['To untie','Tug one end sharply back over the knot, then slide the loops off.']] },
+  facts:[['Use it when','You’re tying two ends of one cord round something, and you want the knot flat.'],['Skip it when','Two ropes have to carry a load. It can roll open, so use a sheet bend.'],['Check it','Each end lies beside its own rope. If the ends stick out sideways, it’s a granny knot: redo the second half.'],['Watch out','A hard tug on just one end can flip it loose.'],['To untie','Tug one end sharply back over the knot, then slide the loops off.']] },
 
 { id:'clove-hitch', name:'Clove hitch', job:'Fix a rope to a post, fast',
   about:'Two turns and a tuck. It’s quick to tie and easy to adjust.',
@@ -134,18 +143,18 @@ const KNOTS = [
     ['Cross over','Bring it up the front again, across the standing part, and over the bar.'],
     ['Tuck under','Go down the back once more, then slide the end up under the diagonal.'],
     ['Pull both ends','Push the turns together and pull the ends in opposite directions.']],
-  facts:[['Good for','Starting a lashing, or hanging something light from a rail.'],['Check it','One diagonal strand sits on top, with both ends trapped beneath it.'],['Watch out','It can slip or roll loose if the post turns or the load swings. For anything that matters, use the next knot.'],['To untie','Push both ends towards the knot and it opens.']] },
+  facts:[['Use it when','You want a light, short-term hold that’s easy to move along the pole.'],['Skip it when','The post turns, the load swings, or you’re leaving it alone. Use a round turn and two half hitches.'],['Check it','One diagonal strand sits on top, with both ends trapped beneath it.'],['Watch out','It can slip on smooth or wet poles. Leave long ends.'],['To untie','Push both ends towards the knot and it opens.']] },
 
 { id:'two-half-hitches', name:'Round turn and two half hitches', job:'Tie up something that pulls hard',
   about:'The round turn takes the strain, and the hitches lock it.',
   bar:[40,100],
-  ropes:[{ w:20, at:[2,14,25.6,37,37], p:[[330,470,0],[330,330,0],[330,200,0],[330,120,.5],[326,60,1],[318,26,0],[306,60,-1],[294,92,-1],[286,114,0],[280,85,1],[274,50,1],[264,26,0],[250,60,-1],[232,95,-1],[218,122,0],[203,180,0],[222,228,.5],[275,241,1],[330,241,1],[380,238,.5],[402,220,0],[378,198,-1],[330,190,-1],[285,184,-1],[256,194,0],[268,220,1.5],[330,280,2],[387,336,2],[404,362,0],[378,380,-1],[330,376,-1],[285,370,-1],[256,348,0],[280,322,1],[330,316,1],[370,314,1],[430,310,1],[505,302,1]] }],
+  ropes:[{ w:20, at:[2,15.3,25.6,37,37], p:[[330,470,0],[330,330,0],[330,200,0],[330,120,.5],[326,60,1],[318,26,0],[306,60,-1],[294,92,-1],[286,114,0],[280,85,1],[274,50,1],[264,26,0],[250,60,-1],[232,95,-1],[218,122,0],[203,180,0],[222,228,.5],[275,241,1],[330,241,1],[380,238,.5],[402,220,0],[378,198,-1],[330,190,-1],[285,184,-1],[256,194,0],[268,220,1.5],[330,280,2],[387,336,2],[404,362,0],[378,380,-1],[330,376,-1],[285,370,-1],[256,348,0],[280,322,1],[330,316,1],[370,314,1],[430,310,1],[505,302,1]] }],
   pull:[[465,360,0,65]],
   steps:[['Wrap the bar twice','Take the end over the bar, then round again, so two strands sit side by side.'],
     ['First half hitch','Cross over the standing part, go behind it, and come out through the gap on the bar side.'],
     ['Second half hitch','Do exactly the same again, in the same direction, just below the first.'],
     ['Slide it up','Push both hitches up against the bar and pull the end tight.']],
-  facts:[['Good for','Mooring a boat, tying up a dog, or hanging a swing chair or hammock.'],['Check it','The two hitches together look like a clove hitch around the standing part.'],['Watch out','If the second hitch goes the other way round, the pair is less secure.'],['To untie','Undo the hitches first. The round turn holds the load while you do.']] },
+  facts:[['Use it when','The rope is pulling while you tie it, or it has to stay put for hours.'],['Skip it when','You’ll need to adjust the length. Use a taut-line hitch.'],['Check it','The two hitches together look like a clove hitch around the standing part.'],['Watch out','If the second hitch goes the other way round, the pair is less secure.'],['To untie','Undo the hitches first. The round turn holds the load while you do.']] },
 
 { id:'taut-line-hitch', name:'Taut-line hitch', job:'Make a line you can tighten',
   about:'A loop that slides when you push it and grips when the line is loaded.',
@@ -156,7 +165,7 @@ const KNOTS = [
     ['Wrap twice inside','Wrap round the standing part twice, working back towards the post.'],
     ['Hitch once outside','Cross over both wraps, go round the standing part once more, and tuck the end under itself.'],
     ['Snug, then slide','Tighten the wraps. Slide the knot along the line to set the tension.']],
-  facts:[['Good for','Tent guy lines, tarps, washing lines and tying down light loads.'],['Check it','Two wraps on the post side, one on the far side, all turning the same way.'],['Watch out','It can creep on thin or slippery cord. Add a third inside wrap if it does.'],['To untie','Slide it to slacken the line, then undo the outside hitch.']] },
+  facts:[['Use it when','A line will sag or stretch and need tightening again.'],['Skip it when','The load is heavy, or someone could be hurt if it slipped.'],['Check it','Two wraps on the post side, one on the far side, all turning the same way.'],['Watch out','It can creep on thin or slippery cord. Add a third inside wrap if it does.'],['To untie','Slide it to slacken the line, then undo the outside hitch.']] },
 
 { id:'bowline', name:'Bowline', job:'Make a loop that won’t slip',
   about:'A fixed loop that stays the same size under load, yet unties easily afterwards.',
@@ -167,7 +176,7 @@ const KNOTS = [
     ['Round the back','Pass the end behind the standing part.'],
     ['Back down','Push the end down through the small loop, beside itself.'],
     ['Pull it snug','Hold the end and the loop together, and pull the standing part.']],
-  facts:[['Good for','Tying to a ring, tree or cleat, or dropping a loop over a post.'],['Check it','The end finishes inside the big loop, and doubles back round the standing part.'],['Watch out','It can shake loose when it isn’t loaded, especially in stiff rope. Leave a long tail.'],['To untie','Push the strand that wraps the standing part forward, and the knot falls open.']] },
+  facts:[['Use it when','You need a loop that keeps its size, round something or dropped over it.'],['Skip it when','The rope is already under strain. You can’t tie or untie it then, so use a round turn and two half hitches.'],['Check it','The end finishes inside the big loop, and doubles back round the standing part.'],['Watch out','It can shake loose when it isn’t loaded, especially in stiff rope. Leave a long tail.'],['To untie','Push the strand that wraps the standing part forward, and the knot falls open.']] },
 
 { id:'sheet-bend', name:'Sheet bend', job:'Join two ropes',
   about:'The same shape as a bowline, made from two ropes. It works even when one is thicker.',
@@ -178,7 +187,31 @@ const KNOTS = [
     ['Go round the back','Wrap the thin end behind both strands of the bight.'],
     ['Tuck under itself','Slide the thin end under its own standing part. Don’t put it back through the bight.'],
     ['Pull it snug','Hold both strands of the thick rope and pull the thin rope’s standing part.']],
-  facts:[['Good for','Extending a rope, or tying a line to the corner of a tarp.'],['Check it','Both short ends come out on the same side. It holds better that way.'],['Watch out','It can loosen when slack. For slippery rope, wrap the thin end round twice before tucking.'],['To untie','Push the bight forward to loosen the wrap.']] }
+  facts:[['Use it when','One rope is too short, or your two ropes differ in thickness.'],['Skip it when','You’re tying the two ends of one cord round a parcel. A square knot lies flatter.'],['Check it','Both short ends come out on the same side. It holds better that way.'],['Watch out','It can loosen when slack. For slippery rope, wrap the thin end round twice before tucking.'],['To untie','Push the bight forward to loosen the wrap.']] }
+];
+
+/* Each row: situation, knot id, why that knot. */
+const OCCASIONS = [
+['Camping', [
+  ['Tighten a tent or tarp line','taut-line-hitch','Slide the knot to take up slack without untying it.'],
+  ['Tie a tarp line round a tree','bowline','The loop won’t squeeze tight, and it still unties after a windy night.'],
+  ['Start tying poles together','clove-hitch','It grips the first pole while you wrap the rest.'],
+  ['Tie onto a tarp corner with no eyelet','sheet-bend','Fold the corner over and tie the rope to the fold.']]],
+['Boats', [
+  ['Tie up to a ring or rail','two-half-hitches','It holds a steady pull, and you can undo it under strain.'],
+  ['Drop a loop over a post on the dock','bowline','Tie the loop first, then lift it on and off.'],
+  ['Hang a fender for a short stop','clove-hitch','It’s quick to raise or lower.'],
+  ['Stop a line running out through a pulley','figure-eight','The knot is too big to follow the rope through.']]],
+['Home and garden', [
+  ['Tie up a parcel, newspapers or a bandage','square-knot','It lies flat, so it doesn’t dig in.'],
+  ['Put up a washing line','taut-line-hitch','Retighten it when the line sags. Fix the other end with a round turn and two half hitches.'],
+  ['Run twine along a row of canes','clove-hitch','Tie one on each cane, with no need to cut the twine.'],
+  ['Put a rope handle on a bucket or box','figure-eight','Tie one inside each hole.']]],
+['Moving and hauling', [
+  ['Hold a light load on a garden cart','taut-line-hitch','Snug it down by hand. On the road, use ratchet straps.'],
+  ['Drag a branch or pull a sledge','bowline','The loop won’t tighten round the load or jam.'],
+  ['Make a rope longer','sheet-bend','It works even when the two ropes differ in thickness.'],
+  ['Tie off a rope that’s already pulling','two-half-hitches','The round turn takes the strain while you finish.']]]
 ];
 
 const WORDS = [
@@ -290,6 +323,7 @@ const all = KNOTS.map(build);
 window.knotCheck = all;
 
 $('jobs').innerHTML = all.map(k => `<a href="#${k.id}"><span>${k.job}</span><b>${k.name}</b></a>`).join('');
+$('when').innerHTML = OCCASIONS.map(([g,rows]) => `<section><h3>${g}</h3>${rows.map(([what,id,why]) => `<a href="#${id}"><span><strong>${what}</strong>${why}</span><b>${all.find(k => k.id === id).name}</b></a>`).join('')}</section>`).join('');
 $('words').innerHTML = WORDS.map(w => { const r = { w:26, p:w.p, ...trace(w.p) }, X = crossings([r]), h = w.hot.map(r.toS); return `<figure><svg viewBox="0 0 460 220" aria-hidden="true">${strip(r,0,r.L,h)}${X.map(c=>strip(r,c.over[1]-22,c.over[1]+22,h,false,1.5)).join('')}</svg><figcaption><h3>${w.name}</h3><p>${w.text}</p></figcaption></figure>`; }).join('');
 
 $('knots').innerHTML = all.map(k => `<section class="knot" id="${k.id}">
