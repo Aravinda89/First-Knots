@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>First Knots</title>
-<meta name="claude:search" content="A beginner's tutorial for seven useful knots: figure-eight, square knot, clove hitch, round turn and two half hitches, taut-line hitch, bowline and sheet bend. Look up which knot suits an occasion such as camping, boats, home and garden or hauling, watch the rope tie itself or drag a slider, and follow a picture for every step. Bold signal-flag blue with white rope drawings. Also called a knot guide, knot-tying how-to or rope guide.">
+<meta name="claude:search" content="A beginner's tutorial for seven useful knots: figure-eight, square knot, clove hitch, round turn and two half hitches, taut-line hitch, bowline and sheet bend. Look up which knot suits an occasion such as camping, boats, home and garden or hauling, watch the rope tie itself or drag a slider, and follow a picture for every step. Four illustrated scenes mark where each knot goes. Bold signal-flag blue with white rope drawings. Also called a knot guide, knot-tying how-to or rope guide.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0a1130);--ink:light-dark(#0c1a4d,#eef2ff);--soft:light-dark(#43507d,#b4c0ea);--line:light-dark(#cfd8f5,#2a3870);
 --field:light-dark(#1f49c9,#1b3da8);--pick:light-dark(#e8eeff,#16215a);--red:#ff5b3d;--redink:light-dark(#c4300f,#ff8a70);
---rope:#ffffff;--twist:#b9c4e6;--rope2:#ffd84a;--twist2:#cf9f10;--hot:#ff5b3d;--hottwist:#b82c10;--edge:#0a1a5c;--bar:#8eabf7;--barlo:#6d8de6}
+--rope:#ffffff;--twist:#b9c4e6;--rope2:#ffd84a;--twist2:#cf9f10;--hot:#ff5b3d;--hottwist:#b82c10;--edge:#0a1a5c;--bar:#8eabf7;--barlo:#6d8de6;
+--sky:light-dark(#cfe1ff,#1c2d7a);--far:light-dark(#9fb9f6,#2c449f);--grass:light-dark(#5fb985,#1f6d52);--grasslo:light-dark(#459c6c,#185742);--leaf:light-dark(#2f8f5e,#2a8a62);--sea:light-dark(#2f62e0,#14328f);--sealo:light-dark(#1f49c9,#0f2670);--wood:#c08048;--woodlo:#955c2e;--pale:light-dark(#ffffff,#dfe6ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
@@ -30,11 +31,16 @@ nav b{font-weight:750}nav a:hover b,nav a:hover span{text-decoration:underline;t
 
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
 .when{background:light-dark(#ffd84a,#16215a)}
-.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:26px}
-.groups h3{font-size:23px;font-weight:800;padding-bottom:10px}
-.groups a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,10.5em);gap:18px;padding:12px 0;border-top:1px solid light-dark(#0c1a4d59,#ffffff40);color:inherit;text-decoration:none}
-.groups strong{display:block;font-weight:700;line-height:1.35}.groups b{font-weight:800;line-height:1.35;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.groups a:hover b{text-decoration-thickness:3px}
+.groups{display:grid;gap:clamp(40px,5vw,72px);margin-top:30px}
+.groups section{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 clamp(24px,3.5vw,52px);align-items:start}
+.groups h3{grid-column:1/-1;font-size:26px;font-weight:800;padding-bottom:12px}
+.scene{position:relative}
+.scene a{position:absolute;max-width:138px;padding:5px 9px;border-radius:4px;background:#fff;color:#0c1a4d;font-size:14px;font-weight:750;line-height:1.2;text-decoration:none;box-shadow:0 0 0 2px #0a1a5c}
+.scene a:hover{background:#0c1a4d;color:#fff}
+.rows a{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid light-dark(#0c1a4d59,#ffffff40);color:inherit;text-decoration:none}
+.rows a:first-child{padding-top:0}.rows a:last-child{border:0}.rows svg{background:var(--field)}
+.rows strong,.rows b{display:block;line-height:1.35}.rows strong{font-weight:750}.rows b{width:fit-content;margin-top:3px;font-weight:800;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.rows a:hover b{text-decoration-thickness:3px}
 .words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:26px}
 .words figure{margin:0}.words svg{background:var(--field);margin-bottom:12px}
 .words p,.lead{color:var(--soft)}.lead{margin-top:12px;max-width:62ch}
@@ -69,8 +75,8 @@ footer h3{margin-bottom:4px}
 .safe{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff55;max-width:70ch;font-weight:600}
 
 @media(min-width:900px){.knot:nth-of-type(even) .stage{order:2}.knot:nth-of-type(even) .tell{padding-inline:max(5vw,16px) clamp(16px,4vw,56px);justify-self:end}}
-@media(max-width:899px){.knot{grid-template-columns:minmax(0,1fr)}.stage>div{position:static;min-height:0}.stage svg{max-height:70vh}.tell{max-width:none;padding-inline:max(5vw,16px)}.words{grid-template-columns:repeat(2,minmax(0,1fr))}.groups{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.groups a{grid-template-columns:minmax(0,1fr);gap:4px}header{grid-template-columns:minmax(0,1fr)}header>div{padding-inline:max(5vw,16px)}header svg{min-height:0;height:300px;order:-1}footer .grid{grid-template-columns:minmax(0,1fr);gap:20px}li button{grid-template-columns:118px minmax(0,1fr);gap:14px}dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:0}}
+@media(max-width:899px){.knot{grid-template-columns:minmax(0,1fr)}.stage>div{position:static;min-height:0}.stage svg{max-height:70vh}.tell{max-width:none;padding-inline:max(5vw,16px)}.words{grid-template-columns:repeat(2,minmax(0,1fr))}.groups section{grid-template-columns:minmax(0,1fr)}.rows a:first-child{padding-top:16px}}
+@media(max-width:640px){.scene{margin-inline:calc(-1*max(5vw,16px))}.scene a{font-size:13px;padding:4px 7px;max-width:126px}header{grid-template-columns:minmax(0,1fr)}header>div{padding-inline:max(5vw,16px)}header svg{min-height:0;height:300px;order:-1}footer .grid{grid-template-columns:minmax(0,1fr);gap:20px}li button{grid-template-columns:118px minmax(0,1fr);gap:14px}dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:0}}
 </style>
 </head>
 <body>
@@ -85,6 +91,7 @@ footer h3{margin-bottom:4px}
 
 <div class="band when">
   <h2>Which knot for which occasion?</h2>
+  <p style="margin-top:12px">A red circle marks where each knot goes.</p>
   <div class="groups" id="when"></div>
 </div>
 
@@ -206,12 +213,85 @@ const OCCASIONS = [
   ['Tie up a parcel, newspapers or a bandage','square-knot','It lies flat, so it doesn’t dig in.'],
   ['Put up a washing line','taut-line-hitch','Retighten it when the line sags. Fix the other end with a round turn and two half hitches.'],
   ['Run twine along a row of canes','clove-hitch','Tie one on each cane, with no need to cut the twine.'],
-  ['Put a rope handle on a bucket or box','figure-eight','Tie one inside each hole.']]],
+  ['Put a rope handle on a bucket or box','figure-eight','Tie one at each end, so the rope can’t pull back through the holes.']]],
 ['Moving and hauling', [
   ['Hold a light load on a garden cart','taut-line-hitch','Snug it down by hand. On the road, use ratchet straps.'],
   ['Drag a branch or pull a sledge','bowline','The loop won’t tighten round the load or jam.'],
   ['Make a rope longer','sheet-bend','It works even when the two ropes differ in thickness.'],
   ['Tie off a rope that’s already pulling','two-half-hitches','The round turn takes the strain while you finish.']]]
+];
+
+/* Scene drawings, 640 by 440, in the same order as OCCASIONS.
+   tags: knot id, centre of the red circle, then label position: l or r = distance from that side, t = from the top. */
+const box = (x,y,w,h,c,r=0) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+const dot = (x,y,r,c) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const area = (d,c) => '<path d="'+d+'" fill="'+c+'"/>';
+const bar = (d,c,w) => '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const cord = (d,c='#fff') => bar(d,'#0a1a5c',8) + bar(d,c,4.5);
+const peg = (x,y) => bar('M'+(x-5)+' '+(y-12)+'L'+(x+3)+' '+(y+10),'#0a1a5c',7);
+const cloud = (x,y) => '<g fill="var(--pale)" opacity=".85">'+'<ellipse cx="'+x+'" cy="'+y+'" rx="46" ry="13"/><ellipse cx="'+(x+14)+'" cy="'+(y-11)+'" rx="24" ry="15"/></g>';
+
+const SCENES = [
+{ alt:'A tarp strung from a tree at a campsite, with guy lines pegged to the ground and a pot hanging from a pole tripod',
+  tags:[['bowline',134,133,'l',158,78],['clove-hitch',556,128,'r',16,48],['sheet-bend',166,246,'l',22,272],['taut-line-hitch',463,294,'r',150,352]],
+  art: box(0,0,640,440,'var(--sky)') + cloud(330,58) +
+    area('M0 262Q90 190 190 236T400 214T640 236V440H0Z','var(--far)') + area('M0 300Q180 280 340 294T640 288V440H0Z','var(--grass)') + area('M0 392Q220 362 640 396V440H0Z','var(--grasslo)') +
+    box(64,20,48,300,'var(--wood)') + box(94,20,18,300,'var(--woodlo)') + area('M50 326Q66 312 66 296H112Q112 312 132 326Z','var(--woodlo)') +
+    dot(30,34,62,'var(--leaf)') + dot(104,20,66,'var(--leaf)') + dot(164,8,46,'var(--leaf)') +
+    area('M205 146H405L396 304H232Z','#0a1a5c2e') + box(250,286,130,18,'#ffd84a',9) + box(250,286,34,18,'#fff',9) +
+    box(400,136,9,172,'var(--woodlo)') + cord('M64 128Q88 140 112 130L205 139L405 139') +
+    area('M205 139H405L442 246Q300 230 164 246Z','#1f49c9') + area('M270 139H338L352 236Q300 233 250 237Z','#fff') + area('M164 246Q300 230 442 246L439 237Q300 221 167 237Z','#0a1a5c55') +
+    cord('M166 246L116 334') + peg(114,336) + cord('M441 246L482 334') + peg(484,336) +
+    bar('M556 112L498 334','var(--woodlo)',11) + bar('M540 106L614 334','var(--wood)',11) + bar('M566 104L556 346','var(--wood)',11) +
+    cord('M556 134V216') + area('M526 222H588L580 262Q557 272 534 262Z','#0a1a5c') + bar('M530 222Q557 196 584 222','#0a1a5c',4) +
+    area('M534 338Q526 312 548 292Q550 306 558 284Q582 306 580 338Z','#ffb52e') + area('M546 338Q542 322 556 310Q570 322 568 338Z','#fff3b8') + bar('M526 342L588 336M528 335L590 343','var(--woodlo)',9) },
+
+{ alt:'A small sailing boat tied to a post on a wooden dock and to a mooring buoy, with a fender hanging from its rail',
+  tags:[['bowline',76,226,'l',20,146],['clove-hitch',330,240,'l',196,170],['figure-eight',566,238,'r',14,126],['two-half-hitches',596,318,'r',14,358]],
+  art: box(0,0,640,440,'var(--sky)') + cloud(120,64) + cloud(588,52) +
+    area('M0 232L60 206L150 222L260 196L360 220L480 200L640 226V300H0Z','var(--far)') + box(0,268,640,172,'var(--sea)') +
+    bar('M210 392h70M300 416h90M40 420h60M430 340h40','#ffffff66',4) +
+    box(396,36,9,222,'var(--woodlo)') + area('M409 44Q470 108 546 176L409 180Z','var(--pale)') + area('M409 134Q480 140 511 146L546 176L409 180Z','#ffd84a') + area('M392 56V222L254 240Q340 170 392 56Z','var(--pale)') + area('M392 56V222L360 226Q386 150 392 56Z','#0a1a5c22') +
+    bar('M402 187L556 184','var(--wood)',9) +
+    area('M212 262H566L546 336Q400 350 262 336Q228 306 212 262Z','#fff') + area('M226 290H559L546 336Q400 350 262 336Q240 318 226 290Z','#1f49c9') + area('M242 316H552L546 336Q400 350 262 336Z','#0a1a5c') +
+    bar('M250 262V240M330 262V240M480 262V240M546 262V240M250 240H546','#0a1a5c',5) +
+    cord('M330 240V276') + box(316,274,28,54,'#ffd84a',12) + box(332,274,12,54,'#cf9f10',6) +
+    bar('M552 186V200','#0a1a5c',5) + cord('M516 262L541 203Q552 184 563 203L566 254') + dot(552,205,10,'#0a1a5c') + dot(552,205,4,'#fff') +
+    area('M262 344Q400 358 546 344L520 356H290Z','#0a1a5c33') +
+    box(0,286,176,20,'var(--wood)') + box(0,300,176,8,'var(--woodlo)') + box(24,308,20,132,'var(--woodlo)') + box(132,308,20,132,'var(--woodlo)') +
+    box(48,196,34,90,'var(--wood)',4) + box(68,196,14,90,'var(--woodlo)',4) + box(44,190,42,12,'#0a1a5c',4) +
+    cord('M48 222Q64 236 82 226L216 264') +
+    cord('M556 268Q572 300 596 314') + dot(600,350,27,'#ffd84a') + area('M600 323A27 27 0 0 1 600 377Q616 350 600 323Z','#cf9f10') + box(572,344,56,11,'#0a1a5c') + '<circle cx="598" cy="318" r="9" fill="none" stroke="#0a1a5c" stroke-width="5"/>' + area('M560 362Q600 350 640 362V392H560Z','var(--sea)') },
+
+{ alt:'A garden with a washing line, a parcel tied with string on a table, a bucket with a rope handle and a row of bean canes',
+  tags:[['square-knot',122,218,'l',24,146],['taut-line-hitch',546,112,'r',14,44],['clove-hitch',488,290,'r',16,322],['figure-eight',258,320,'l',214,384]],
+  art: box(0,0,640,440,'var(--sky)') + cloud(190,46) +
+    '<g fill="var(--pale)">' + Array.from({length:14},(_,i)=>'<path d="M'+(i*47+3)+' 178l19-14 19 14V292h-38Z"/>').join('') + '</g>' + box(0,206,640,9,'#0a1a5c22') + box(0,256,640,9,'#0a1a5c22') +
+    area('M0 284Q200 272 640 284V440H0Z','var(--grass)') + area('M0 410Q300 386 640 408V440H0Z','var(--grasslo)') +
+    box(38,84,13,214,'var(--woodlo)') + box(590,84,13,220,'var(--woodlo)') +
+    cord('M44 100Q320 142 596 104') +
+    area('M196 118L222 121Q234 132 246 123L272 125L290 156L272 164L268 156V212H202V152L196 160L178 148Z','#1f49c9') + area('M246 123L272 125L290 156L272 164L268 156V212H246Z','#0a1a5c33') +
+    area('M318 126H396V230H318Z','#ffd84a') + box(318,196,78,10,'#fff') + box(318,212,78,6,'#fff') + area('M426 124H448V166L470 174V184H440Q426 184 426 170Z','#6d8de6') + bar('M200 119v8M268 124v8M324 122v10M390 122v10M437 118v10','#0a1a5c',5) +
+    box(22,282,196,14,'var(--wood)') + box(22,291,196,6,'var(--woodlo)') + box(38,296,13,86,'var(--woodlo)') + box(188,296,13,86,'var(--woodlo)') +
+    box(66,220,112,62,'#d9a066') + box(146,220,32,62,'#b98048') + cord('M66 252H178') + cord('M122 220V282') + cord('M122 220Q96 196 104 214Q108 222 122 220Q148 196 140 214Q136 222 122 220') +
+    '<ellipse cx="308" cy="376" rx="58" ry="9" fill="#0a1a5c33"/>' + area('M256 304H360L346 374Q308 384 270 374Z','#1f49c9') + area('M328 304H360L346 374Q338 377 322 379Z','#0a1a5c66') + '<ellipse cx="308" cy="304" rx="52" ry="10" fill="#0a1a5c"/>' + cord('M258 332V318Q264 238 308 238T358 318V332') +
+    [436,488,540].map((x,i) => bar('M'+x+' 206L'+(x+2)+' 402','var(--wood)',7) + bar('M'+x+' 396q-15-20 2-40t0-40t2-40t0-34','var(--leaf)',4) + [[-13,372],[13,342],[-12,318],[14,262],[-12,240]].map(([a,b]) => '<ellipse cx="'+(x+a)+'" cy="'+(b+i*4)+'" rx="12" ry="7" transform="rotate('+(a>0?-28:28)+' '+(x+a)+' '+(b+i*4)+')" fill="var(--leaf)"/>').join('')).join('') +
+    cord('M437 290Q462 298 488 290T541 290L592 286') },
+
+{ alt:'A farmyard with a crate hoisted on a barn pulley, a log being dragged by two joined ropes and a garden cart with a load tied down',
+  tags:[['two-half-hitches',98,276,'l',14,300],['taut-line-hitch',596,188,'r',14,66],['bowline',262,402,'l',272,336],['sheet-bend',452,392,'l',440,322]],
+  art: box(0,0,640,440,'var(--sky)') + cloud(440,48) +
+    area('M0 256Q170 204 330 236T640 214V440H0Z','var(--far)') + area('M0 290Q320 276 640 290V440H0Z','var(--grass)') + area('M0 356Q320 336 640 352V440H0Z','var(--grasslo)') +
+    box(0,92,168,206,'#1f49c9') + bar('M42 100V296M84 100V296M126 100V296','#0a1a5c44',3) + area('M-10 100L70 18L186 100Z','#0a1a5c') + box(24,176,58,122,'#0a1a5c') + bar('M24 176L82 298M82 176L24 298','#fff',5) + '<rect x="24" y="176" width="58" height="122" fill="none" stroke="#fff" stroke-width="5"/>' +
+    box(150,92,152,13,'var(--wood)') + box(150,101,152,5,'var(--woodlo)') + bar('M168 146L212 106','var(--woodlo)',9) +
+    cord('M280 124L98 276') + cord('M296 124V188') + dot(288,122,14,'#0a1a5c') + dot(288,122,5,'#fff') +
+    box(262,194,68,56,'var(--wood)') + box(308,194,22,56,'var(--woodlo)') + bar('M262 212H330M262 232H330','#0a1a5c44',3) + cord('M262 196L296 184L330 196') + '<ellipse cx="296" cy="300" rx="42" ry="6" fill="#0a1a5c2e"/>' +
+    bar('M58 272H146M70 272V306M134 272V306','var(--wood)',11) +
+    box(448,142,70,66,'#d9a066') + box(500,142,18,66,'#b98048') + box(522,160,64,48,'#ffd84a') + box(568,160,18,48,'#cf9f10') + area('M424 206H606L592 252H438Z','#1f49c9') + area('M570 206H606L592 252H564Z','#0a1a5c66') + bar('M426 208L384 178','var(--woodlo)',8) +
+    [464,566].map(x => dot(x,268,28,'#0a1a5c') + dot(x,268,19,'var(--pale)') + bar('M'+(x-17)+' 268h34M'+x+' 251v34','#0a1a5c',4) + dot(x,268,6,'#0a1a5c')).join('') + '<ellipse cx="516" cy="298" rx="98" ry="6" fill="#0a1a5c2e"/>' +
+    cord('M432 214L446 139H520L525 157H587L604 214') +
+    '<ellipse cx="160" cy="424" rx="130" ry="8" fill="#0a1a5c33"/>' + box(44,384,210,38,'var(--woodlo)',19) + box(44,384,210,22,'var(--wood)',11) + bar('M104 386L88 356M176 386L196 362','var(--woodlo)',9) + '<ellipse cx="248" cy="403" rx="11" ry="19" fill="#e8bd8a"/><ellipse cx="248" cy="403" rx="5" ry="10" fill="none" stroke="#955c2e" stroke-width="2.5"/>' +
+    cord('M222 384Q212 404 222 422') + cord('M222 392Q246 398 262 402Q360 412 452 392') + cord('M452 392Q540 372 650 384','#ffd84a') }
 ];
 
 const WORDS = [
@@ -323,7 +403,11 @@ const all = KNOTS.map(build);
 window.knotCheck = all;
 
 $('jobs').innerHTML = all.map(k => `<a href="#${k.id}"><span>${k.job}</span><b>${k.name}</b></a>`).join('');
-$('when').innerHTML = OCCASIONS.map(([g,rows]) => `<section><h3>${g}</h3>${rows.map(([what,id,why]) => `<a href="#${id}"><span><strong>${what}</strong>${why}</span><b>${all.find(k => k.id === id).name}</b></a>`).join('')}</section>`).join('');
+const knot = id => all.find(k => k.id === id);
+const pin = (x,y) => `<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#fff" stroke-width="10"/><circle cx="${x}" cy="${y}" r="17" fill="none" stroke="var(--red)" stroke-width="6"/>`;
+$('when').innerHTML = OCCASIONS.map(([g,rows],i) => { const s = SCENES[i]; return `<section><h3>${g}</h3>
+<div class="scene"><svg viewBox="0 0 640 440" role="img" aria-label="${s.alt}">${s.art}${s.tags.map(([,x,y]) => pin(x,y)).join('')}</svg><div aria-hidden="true">${s.tags.map(([id,,,side,x,t]) => `<a tabindex="-1" href="#${id}" style="${side === 'l' ? 'left' : 'right'}:${F(x/6.4)}%;top:${F(t/4.4)}%">${knot(id).name}</a>`).join('')}</div></div>
+<div class="rows">${rows.map(([what,id,why]) => `<a href="#${id}"><svg viewBox="0 0 600 440" aria-hidden="true">${draw(knot(id), knot(id).steps.length, false, true)}</svg><span><strong>${what}</strong>${why}<b>${knot(id).name}</b></span></a>`).join('')}</div></section>`; }).join('');
 $('words').innerHTML = WORDS.map(w => { const r = { w:26, p:w.p, ...trace(w.p) }, X = crossings([r]), h = w.hot.map(r.toS); return `<figure><svg viewBox="0 0 460 220" aria-hidden="true">${strip(r,0,r.L,h)}${X.map(c=>strip(r,c.over[1]-22,c.over[1]+22,h,false,1.5)).join('')}</svg><figcaption><h3>${w.name}</h3><p>${w.text}</p></figcaption></figure>`; }).join('');
 
 $('knots').innerHTML = all.map(k => `<section class="knot" id="${k.id}">
