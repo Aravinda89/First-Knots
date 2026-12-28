@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Knots</title>
+<meta name="claude:search" content="A beginner's tutorial for seven useful knots: figure-eight, square knot, clove hitch, round turn and two half hitches, taut-line hitch, bowline and sheet bend. Pick a job, watch the rope tie itself or drag a slider, and follow a picture for every step. Bold signal-flag blue with white rope drawings. Also called a knot guide, knot-tying how-to or rope guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1130);--ink:light-dark(#0c1a4d,#eef2ff);--soft:light-dark(#43507d,#b4c0ea);--line:light-dark(#cfd8f5,#2a3870);
+--field:light-dark(#1f49c9,#1b3da8);--pick:light-dark(#e8eeff,#16215a);--red:#ff5b3d;--redink:light-dark(#c4300f,#ff8a70);
+--rope:#ffffff;--twist:#b9c4e6;--rope2:#ffd84a;--twist2:#cf9f10;--hot:#ff5b3d;--hottwist:#b82c10;--edge:#0a1a5c;--bar:#8eabf7;--barlo:#6d8de6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-stretch:118%;font-weight:850;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.4vw,60px)}h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:18px;font-weight:750;margin:0;line-height:1.3}p{margin:0}
+svg{display:block;width:100%;height:auto}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+header{background:var(--field);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);overflow:hidden}
+header>div{padding:clamp(28px,5vw,72px) 0 clamp(28px,4vw,56px) max(5vw,16px)}
+header p{font-size:19px;margin:16px 0 26px;max-width:32em}
+header svg{height:100%;min-height:420px}
+nav a{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:16px;align-items:center;min-height:46px;padding:8px 0;color:#fff;text-decoration:none;border-top:1px solid #ffffff55}
+nav a:last-child{border-bottom:1px solid #ffffff55}
+nav b{font-weight:750}nav a:hover b,nav a:hover span{text-decoration:underline;text-underline-offset:4px}
+
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:26px}
+.words figure{margin:0}.words svg{background:var(--field);margin-bottom:12px}
+.words p,.lead{color:var(--soft)}.lead{margin-top:12px;max-width:62ch}
+
+.knot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.stage{background:var(--field);color:#fff}
+.stage>div{position:sticky;top:0;min-height:min(100vh,760px);display:flex;flex-direction:column;justify-content:center;padding-block:20px}
+.stage .ctl,.now{margin-inline:clamp(16px,3vw,40px)}
+.stage svg{-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 94%,transparent)}
+.ctl{display:flex;gap:16px;align-items:center;margin-top:10px}
+.ctl button{flex:none;min-width:104px;height:46px;border:0;border-radius:4px;background:#fff;color:#0c1a4d;font:750 17px Archivo,"Segoe UI",sans-serif;cursor:pointer}
+.ctl button:hover{background:#dfe7ff}
+input[type=range]{flex:1;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#ffffff66}
+input::-moz-range-track{height:6px;border-radius:3px;background:#ffffff66}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;border:6px solid var(--red)}
+input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--red)}
+.now{min-height:1.6em;margin-top:6px;margin-bottom:0;font-weight:650}
+.tell{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(32px,4vw,60px) clamp(16px,4vw,56px);max-width:720px}
+.job{font-size:19px;margin-top:10px;color:var(--soft)}
+ol{list-style:none;margin:24px -10px 0;padding:0;display:grid;gap:4px}
+li button{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:18px;align-items:center;width:100%;padding:10px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+li button:hover,li button[aria-current=step]{background:var(--pick)}
+li svg{background:var(--field)}li b{display:block;font-weight:750;font-size:18px;line-height:1.3;margin-bottom:3px}
+dl{margin:24px 0 0;display:grid;grid-template-columns:7.2em minmax(0,1fr);border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}dt{font-weight:750}
+.warn{color:var(--redink)}
+
+footer{background:var(--field);color:#fff}
+footer .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:26px}
+footer h3{margin-bottom:4px}
+.safe{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff55;max-width:70ch;font-weight:600}
+
+@media(min-width:900px){.knot:nth-of-type(even) .stage{order:2}.knot:nth-of-type(even) .tell{padding-inline:max(5vw,16px) clamp(16px,4vw,56px);justify-self:end}}
+@media(max-width:899px){.knot{grid-template-columns:minmax(0,1fr)}.stage>div{position:static;min-height:0}.stage svg{max-height:70vh}.tell{max-width:none;padding-inline:max(5vw,16px)}.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){header{grid-template-columns:minmax(0,1fr)}header>div{padding-inline:max(5vw,16px)}header svg{min-height:0;height:300px;order:-1}footer .grid{grid-template-columns:minmax(0,1fr);gap:20px}li button{grid-template-columns:118px minmax(0,1fr);gap:14px}dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>First Knots</h1>
+    <p>Seven knots cover most of what you’ll ever ask a rope to do. Start with the job in front of you.</p>
+    <nav id="jobs" aria-label="Choose a knot by job"></nav>
+  </div>
+  <svg id="hero" viewBox="25 -10 420 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A finished bowline, tied in white rope"></svg>
+</header>
+
+<div class="band">
+  <h2>Four words to learn first</h2>
+  <p class="lead">Every step below uses these. Grab about 1.5 metres (5 feet) of soft rope, as thick as your finger if you can, and tie along.</p>
+  <div class="words" id="words"></div>
+  <p class="lead" style="margin-top:28px">In the step pictures, red marks the stretch of rope you move in that step.</p>
+</div>
+
+<main id="knots"></main>
+
+<footer class="band">
+  <h2>Before you trust a knot</h2>
+  <div class="grid">
+    <div><h3>Tidy it</h3><p>Straighten strands that cross where they shouldn’t. A neat knot is easier to check and holds better.</p></div>
+    <div><h3>Tighten it</h3><p>Pull every strand snug by hand before you put any load on it. Loose knots slip or change shape.</p></div>
+    <div><h3>Leave a tail</h3><p>As a rule of thumb, leave at least ten times the rope’s thickness sticking out. Slippery rope needs more.</p></div>
+  </div>
+  <p class="safe">This page is for camping, boats, gardens and parcels. Don’t rely on it for climbing, rescue or lifting people. Learn those knots in person from a qualified instructor.</p>
+</footer>
+
+<script>
+/* Rope data. Each point is [x, y, z]; z is height towards the viewer, so the higher strand
+   is drawn on top wherever two strands cross. at = point reached at the start and after each step. */
+const rot = p => [p[1] + 10, 550 - p[0], p[2]];
+const reef = [[-500,250,0],[40,245,0],[122,238,-1],[210,240,0],[300,262,1],[395,290,0],[455,272,-.6],[482,235,-1],[490,200,-1],[482,165,-1],[455,128,-.6],[395,110,0],[300,138,1],[210,160,0],[122,162,-1],[50,155,0]];
+
+const KNOTS = [
+{ id:'figure-eight', name:'Figure-eight', job:'Stop a rope pulling through a hole',
+  about:'A chunky stopper for the end of a rope.',
+  ropes:[{ w:24, at:[4,13,19,23,23], p:[[-500,190,1],[70,190,1],[115,190,1],[210,195,0],[300,212,-1],[375,262,0],[445,274,.5],[498,245,1],[512,200,1],[495,145,.5],[435,112,0],[365,140,-1],[300,212,1],[235,268,0],[175,278,-.5],[128,245,-1],[115,190,-1],[130,135,-.5],[185,108,0],[270,108,.5],[365,140,1],[440,175,0],[512,200,-1],[578,214,0]] }],
+  pull:[[95,335,-70,0],[505,335,70,0]],
+  steps:[['Make a loop','Curl the working end round and lay it over the standing part.'],
+    ['Wrap behind','Take the end round behind the standing part and back up to the front.'],
+    ['Go through the loop','Pass the end over the edge of the first loop, down through it, and out the far side.'],
+    ['Pull it snug','Pull both ends. You should see a neat 8.']],
+  facts:[['Good for','Keeping a cord in a hood, a rope in a pulley, or a handle on a bucket.'],['Check it','Two even loops, with one end leaving each loop.'],['Watch out','If you skip the wrap behind, you get a plain overhand knot, which is smaller and jams harder.'],['To untie','Bend the two loops back and forth to loosen them.']] },
+
+{ id:'square-knot', name:'Square knot', job:'Tie up a parcel or bundle',
+  about:'Also called a reef knot. It lies flat and ties two ends of the same cord.',
+  ropes:[{ w:24, at:[2,5,9,15,15], p:reef },{ w:24, two:1, at:[2,5,9,15,15], p:reef.map(([x,y,z])=>[600-x,y,-z]) }],
+  pull:[[105,345,-70,0],[495,345,70,0]],
+  steps:[['Left over right','Cross the white end over the yellow one.'],
+    ['Tuck it under','Take white under yellow, then point both ends up. This is how you start a shoelace.'],
+    ['Right over left','White is now on the right. Cross it back over yellow, then tuck it under.'],
+    ['Pull it flat','Pull both strands on each side together.']],
+  facts:[['Good for','Parcels, bundles, bandages and shoelaces.'],['Check it','Each end lies beside its own rope. If the ends stick out sideways, it’s a granny knot: redo the second half.'],['Watch out','Never use it to join two ropes that will carry a load. It can roll open. Use a sheet bend.'],['To untie','Tug one end sharply back over the knot, then slide the loops off.']] },
+
+{ id:'clove-hitch', name:'Clove hitch', job:'Fix a rope to a post, fast',
+  about:'Two turns and a tuck. It’s quick to tie and easy to adjust.',
+  bar:[130,270],
+  ropes:[{ w:24, at:[2,8,12,20,20], p:[[245,470,1],[245,330,1],[245,215,1],[241,145,1],[232,114,0],[222,145,-1],[208,200,-1],[196,258,-1],[192,288,0],[218,257,2],[300,200,2],[382,143,2],[408,112,0],[398,145,-1],[384,200,-1],[368,258,-1],[359,288,0],[355,255,1],[354,200,1],[354,120,1],[354,40,1]] }],
+  pull:[[190,345,0,70],[410,85,0,-70]],
+  steps:[['Go over the bar','Bring the end up the front, over the top and down the back.'],
+    ['Cross over','Bring it up the front again, across the standing part, and over the bar.'],
+    ['Tuck under','Go down the back once more, then slide the end up under the diagonal.'],
+    ['Pull both ends','Push the turns together and pull the ends in opposite directions.']],
+  facts:[['Good for','Starting a lashing, or hanging something light from a rail.'],['Check it','One diagonal strand sits on top, with both ends trapped beneath it.'],['Watch out','It can slip or roll loose if the post turns or the load swings. For anything that matters, use the next knot.'],['To untie','Push both ends towards the knot and it opens.']] },
+
+{ id:'two-half-hitches', name:'Round turn and two half hitches', job:'Tie up something that pulls hard',
+  about:'The round turn takes the strain, and the hitches lock it.',
+  bar:[40,100],
+  ropes:[{ w:20, at:[2,14,25.6,37,37], p:[[330,470,0],[330,330,0],[330,200,0],[330,120,.5],[326,60,1],[318,26,0],[306,60,-1],[294,92,-1],[286,114,0],[280,85,1],[274,50,1],[264,26,0],[250,60,-1],[232,95,-1],[218,122,0],[203,180,0],[222,228,.5],[275,241,1],[330,241,1],[380,238,.5],[402,220,0],[378,198,-1],[330,190,-1],[285,184,-1],[256,194,0],[268,220,1.5],[330,280,2],[387,336,2],[404,362,0],[378,380,-1],[330,376,-1],[285,370,-1],[256,348,0],[280,322,1],[330,316,1],[370,314,1],[430,310,1],[505,302,1]] }],
+  pull:[[465,360,0,65]],
+  steps:[['Wrap the bar twice','Take the end over the bar, then round again, so two strands sit side by side.'],
+    ['First half hitch','Cross over the standing part, go behind it, and come out through the gap on the bar side.'],
+    ['Second half hitch','Do exactly the same again, in the same direction, just below the first.'],
+    ['Slide it up','Push both hitches up against the bar and pull the end tight.']],
+  facts:[['Good for','Mooring a boat, tying up a dog, or hanging a swing chair or hammock.'],['Check it','The two hitches together look like a clove hitch around the standing part.'],['Watch out','If the second hitch goes the other way round, the pair is less secure.'],['To untie','Undo the hitches first. The round turn holds the load while you do.']] },
+
+{ id:'taut-line-hitch', name:'Taut-line hitch', job:'Make a line you can tighten',
+  about:'A loop that slides when you push it and grips when the line is loaded.',
+  bar:[40,110], upright:1,
+  ropes:[{ w:20, at:[2,10,26,40,40], p:[[330,1100,0],[330,480,0],[330,200,0],[330,125,.4],[327,65,1],[318,16,0],[295,60,-1],[262,95,-1],[235,125,0],[208,190,0],[200,260,0],[222,318,.5],[275,336,1],[330,336,1],[382,332,.5],[404,310,0],[380,288,-1],[330,276,-1],[282,264,-1],[258,250,0],[280,236,1],[330,232,1],[380,226,.5],[402,206,0],[378,188,-1],[330,182,-1],[284,178,-1],[256,190,0],[272,216,1.6],[330,284,2],[392,366,2],[410,400,0],[384,420,-1],[330,414,-1],[282,408,-1],[256,388,0],[282,370,1],[330,367,1],[385,364,1],[450,357,1],[505,347,1]].map(rot) }],
+  pull:[[470,290,75,0]],
+  steps:[['Go round the post','Bring the end round the post and back alongside the standing part.'],
+    ['Wrap twice inside','Wrap round the standing part twice, working back towards the post.'],
+    ['Hitch once outside','Cross over both wraps, go round the standing part once more, and tuck the end under itself.'],
+    ['Snug, then slide','Tighten the wraps. Slide the knot along the line to set the tension.']],
+  facts:[['Good for','Tent guy lines, tarps, washing lines and tying down light loads.'],['Check it','Two wraps on the post side, one on the far side, all turning the same way.'],['Watch out','It can creep on thin or slippery cord. Add a third inside wrap if it does.'],['To untie','Slide it to slacken the line, then undo the outside hitch.']] },
+
+{ id:'bowline', name:'Bowline', job:'Make a loop that won’t slip',
+  about:'A fixed loop that stays the same size under load, yet unties easily afterwards.',
+  ropes:[{ w:21, at:[3,18,28.6,32,38,38], p:[[302,-20,1],[302,30,1],[300,66,1],[288,110,0],[268,139,-1],[238,168,-1],[195,190,-.5],[170,220,0],[190,252,.5],[238,262,1],[290,262,1],[342,262,1],[395,252,.5],[415,216,0],[395,182,-.5],[342,158,-1],[285,134,-.2],[236,116,-1],[165,108,0],[95,150,0],[62,240,0],[95,338,0],[190,390,0],[285,392,0],[336,360,0],[345,310,0],[342,262,0],[342,210,0],[342,158,0],[337,102,-.5],[318,68,-1],[285,62,-1],[250,80,-.5],[236,116,0],[238,168,0],[238,215,0],[238,262,0],[238,310,0],[238,345,0]] }],
+  pull:[[365,60,0,-55],[130,300,0,60]],
+  steps:[['Make a small loop','Leave enough rope for the big loop. Twist a small one so the working end lies on top.'],
+    ['Up through it','Bring the end round and up through the small loop from behind.'],
+    ['Round the back','Pass the end behind the standing part.'],
+    ['Back down','Push the end down through the small loop, beside itself.'],
+    ['Pull it snug','Hold the end and the loop together, and pull the standing part.']],
+  facts:[['Good for','Tying to a ring, tree or cleat, or dropping a loop over a post.'],['Check it','The end finishes inside the big loop, and doubles back round the standing part.'],['Watch out','It can shake loose when it isn’t loaded, especially in stiff rope. Leave a long tail.'],['To untie','Push the strand that wraps the standing part forward, and the knot falls open.']] },
+
+{ id:'sheet-bend', name:'Sheet bend', job:'Join two ropes',
+  about:'The same shape as a bowline, made from two ropes. It works even when one is thicker.',
+  ropes:[{ w:30, at:[10,10,10,10,10], p:[[-500,255,0],[100,253,0],[250,252,0],[370,250,0],[430,235,0],[452,200,0],[430,165,0],[370,150,0],[250,148,0],[120,147,0],[70,147,0]] },
+    { w:20, two:1, at:[1,5.4,13,19,19], p:[[1100,212,-1],[540,212,-1],[450,210,-1],[388,202,0],[336,184,1.2],[285,148,1],[240,98,.5],[195,80,0],[165,105,-.5],[158,148,-1],[158,200,-1],[158,252,-1],[172,305,-.5],[222,328,0],[275,305,.6],[312,250,.8],[338,195,.2],[362,148,1],[380,90,1],[388,50,1]] }],
+  pull:[[95,330,-70,0],[495,330,70,0]],
+  steps:[['Fold and feed','Fold the thicker rope into a bight. Bring the thin rope up through it from behind.'],
+    ['Go round the back','Wrap the thin end behind both strands of the bight.'],
+    ['Tuck under itself','Slide the thin end under its own standing part. Don’t put it back through the bight.'],
+    ['Pull it snug','Hold both strands of the thick rope and pull the thin rope’s standing part.']],
+  facts:[['Good for','Extending a rope, or tying a line to the corner of a tarp.'],['Check it','Both short ends come out on the same side. It holds better that way.'],['Watch out','It can loosen when slack. For slippery rope, wrap the thin end round twice before tucking.'],['To untie','Push the bight forward to loosen the wrap.']] }
+];
+
+const WORDS = [
+{ name:'Working end', text:'The end you’re holding and moving.', hot:[4,6], p:[[-20,80,0],[80,95,0],[160,130,0],[240,120,0],[300,95,0],[380,100,0],[440,130,0]] },
+{ name:'Standing part', text:'The rest of the rope, which stays still.', hot:[0,3], p:[[-20,80,0],[80,95,0],[160,130,0],[240,120,0],[300,95,0],[380,100,0],[440,130,0]] },
+{ name:'Bight', text:'A fold in the rope that doesn’t cross itself. Say “bite”.', hot:[2,6], p:[[-20,165,0],[100,165,0],[230,165,0],[340,155,0],[375,110,0],[340,65,0],[230,55,0],[120,55,0],[70,55,0]] },
+{ name:'Loop', text:'A curl where the rope crosses over itself.', hot:[2,9], p:[[-20,175,0],[90,172,0],[190,155,0],[275,110,0],[285,55,0],[235,30,.5],[185,50,1],[190,105,1],[275,155,1],[390,172,0],[460,174,0]] }
+];
+</script>
+<script>
+{
+const NS = 'http://www.w3.org/2000/svg', F = n => n.toFixed(1), $ = i => document.getElementById(i);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* Turn control points into an evenly spaced centre line: centripetal Catmull-Rom, sampled every 3 units. */
+function trace(P) {
+  const n = P.length, ext = [P[0].map((v,i)=>2*v-P[1][i]), ...P, P[n-1].map((v,i)=>2*v-P[n-2][i])];
+  const raw = [], mark = [];
+  for (let k = 0; k < n-1; k++) {
+    const q = ext.slice(k, k+4), t = [0];
+    for (let i = 1; i < 4; i++) t[i] = t[i-1] + Math.max(1e-3, Math.hypot(q[i][0]-q[i-1][0], q[i][1]-q[i-1][1])**.5);
+    for (let j = 0; j < 24; j++) {
+      const f = j/24, u = t[1] + (t[2]-t[1])*f, mix = (a,b,x,y) => [0,1].map(i => (a[i]*(y-u) + b[i]*(u-x))/(y-x));
+      const a1 = mix(q[0],q[1],t[0],t[1]), a2 = mix(q[1],q[2],t[1],t[2]), a3 = mix(q[2],q[3],t[2],t[3]);
+      const c = mix(mix(a1,a2,t[0],t[2]), mix(a2,a3,t[1],t[3]), t[1], t[2]);
+      raw.push([c[0], c[1], q[1][2] + (q[2][2]-q[1][2])*f*f*(3-2*f), k+f]);
+    }
+  }
+  raw.push([...P[n-1], n-1]);
+  const len = [0];
+  for (let i = 1; i < raw.length; i++) len[i] = len[i-1] + Math.hypot(raw[i][0]-raw[i-1][0], raw[i][1]-raw[i-1][1]);
+  const L = len[len.length-1], S = [];
+  let i = 1;
+  const at = s => { while (i < len.length-1 && len[i] < s) i++; const f = (s-len[i-1])/(len[i]-len[i-1] || 1); return raw[i-1].map((v,c)=>v+(raw[i][c]-v)*f); };
+  for (let s = 0; s <= L; s += 3) S.push(at(s));
+  const toS = k => { const j = Math.min(raw.length-1, Math.round(k*24)); return len[j]; };
+  return { S, L, toS };
+}
+
+/* Find every place two strands cross and which one is on top. */
+function crossings(R) {
+  const out = [];
+  R.forEach((A,a) => R.forEach((B,b) => {
+    if (b < a) return;
+    for (let i = 0; i < A.S.length-1; i++) for (let j = a === b ? i+6 : 0; j < B.S.length-1; j++) {
+      const p = A.S[i], q = A.S[i+1], r = B.S[j], s = B.S[j+1];
+      if (Math.abs(p[0]-r[0]) > 6 || Math.abs(p[1]-r[1]) > 6) continue;
+      const dx = q[0]-p[0], dy = q[1]-p[1], ex = s[0]-r[0], ey = s[1]-r[1], d = dx*ey - dy*ex;
+      if (Math.abs(d) < 1e-6) continue;
+      const u = ((r[0]-p[0])*ey - (r[1]-p[1])*ex)/d, v = ((r[0]-p[0])*dy - (r[1]-p[1])*dx)/d;
+      if (u < 0 || u >= 1 || v < 0 || v >= 1) continue;
+      const za = p[2]+(q[2]-p[2])*u, zb = r[2]+(s[2]-r[2])*v, sa = (i+u)*3, sb = (j+v)*3, up = za > zb;
+      out.push({ x:p[0]+dx*u, y:p[1]+dy*u, over: up ? [a,sa] : [b,sb], under: up ? [b,sb] : [a,sa], sin: Math.max(.35, Math.abs(d)/Math.hypot(dx,dy)/Math.hypot(ex,ey)), z: Math.max(za,zb), gap: Math.abs(za-zb) });
+    }
+  }));
+  return out.sort((m,n) => m.z - n.z);
+}
+
+function build(k) {
+  const R = k.ropes.map(r => ({ ...r, ...trace(r.p) }));
+  R.forEach(r => r.stop = r.at.map(r.toS));
+  return { ...k, R, X: crossings(R) };
+}
+
+/* Draw one stretch of rope: dark edge, body, twist marks. h = the stretch shown in red. */
+function strip(r, a, b, h, plain, over = 0) {
+  a = Math.max(0,a); b = Math.min(r.L,b); if (b-a < 1) return '';
+  const pt = s => { const i = Math.min(r.S.length-2, Math.floor(s/3)), f = s/3-i, p = r.S[i], q = r.S[i+1]; return [p[0]+(q[0]-p[0])*f, p[1]+(q[1]-p[1])*f, q[0]-p[0], q[1]-p[1]]; };
+  const line = (x,y) => { let d = ''; const n = Math.max(1, Math.ceil((y-x)/4)); for (let i = 0; i <= n; i++) { const p = pt(x+(y-x)*i/n); d += (i ? 'L' : 'M') + F(p[0]) + ' ' + F(p[1]); } return d; };
+  const stroke = (d,c,w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  let o = stroke(line(a,b), 'var(--edge)', r.w+6);
+  const parts = h ? [[a, Math.min(b,h[0]), 0], [Math.max(a,h[0]), Math.min(b,h[1]), 1], [Math.max(a,h[1]), b, 0]] : [[a,b,0]];
+  const two = r.two ? '2' : '';
+  for (const [x,y,hot] of parts) if (y-x > .5) {
+    o += stroke(line(Math.max(0,x-over), Math.min(r.L,y+over)), hot ? 'var(--hot)' : `var(--rope${two})`, r.w);
+    if (plain) continue;
+    let d = ''; const g = r.w*.62, m = r.w*.46;
+    for (let s = Math.ceil((x+g*.5)/g)*g; s < y-g*.4; s += g) {
+      const p = pt(s-g*.42), q = pt(Math.min(r.L-1, s+g*.42)), l = Math.hypot(p[2],p[3]) || 1, e = Math.hypot(q[2],q[3]) || 1;
+      const c = pt(s);
+      d += `M${F(p[0]-p[3]/l*m)} ${F(p[1]+p[2]/l*m)}Q${F(c[0])} ${F(c[1])} ${F(q[0]+q[3]/e*m)} ${F(q[1]-q[2]/e*m)}`;
+    }
+    o += stroke(d, hot ? 'var(--hottwist)' : `var(--twist${two})`, 2.2);
+  }
+  return o;
+}
+
+const barArt = k => { if (!k.bar) return ''; const [a,b] = k.bar, m = a+(b-a)*.62, box = (p,q,c) => k.upright ? `<rect x="${p}" y="-60" width="${q-p}" height="600" fill="${c}"/>` : `<rect x="-600" y="${p}" width="1800" height="${q-p}" fill="${c}"/>`;
+  return box(a-3,b+3,'var(--edge)') + box(a,b,'var(--bar)') + box(m,b,'var(--barlo)'); };
+
+/* u runs from 0 to the number of steps. hot = show the step's moving stretch in red. */
+function draw(k, u, hot, plain) {
+  const n = k.steps.length, i = Math.min(n-1, Math.max(0, Math.ceil(u-1e-6)-1)), f = Math.min(1, u-i);
+  const cut = k.R.map(r => r.stop[i] + (r.stop[i+1]-r.stop[i])*f);
+  const H = k.R.map((r,j) => hot && cut[j] > r.stop[i]+1 ? [r.stop[i], cut[j]] : null);
+  let o = k.R.map((r,j) => strip(r, 0, cut[j], H[j], plain)).join('');
+  if (k.bar) {
+    o += barArt(k);
+    k.R.forEach((r,j) => { let from = -1; for (let q = 0; q <= r.S.length; q++) { const up = q < r.S.length && q*3 <= cut[j] && r.S[q][2] > .02; if (up && from < 0) from = q; if (!up && from >= 0) { o += strip(r, from*3, Math.min(cut[j], q*3), H[j], plain); from = -1; } } });
+  }
+  for (const c of k.X) { const [a,s] = c.over, [b,t] = c.under; if (s > cut[a] || t > cut[b] || (k.bar && c.z < 0 && inBar(k,c))) continue; const reach = (k.R[b].w/2+4 + (k.R[a].w/2+3)*Math.sqrt(1-Math.min(1,c.sin)**2))/c.sin; o += strip(k.R[a], s-reach, Math.min(cut[a], s+reach), H[a], plain, 1.5); }
+  k.R.forEach((r,j) => { if (cut[j] > 20) o += strip({ ...r, w:r.w-6 }, cut[j]-9, cut[j]-3, null, true).replace(/var\(--rope2?\)/g,'var(--edge)'); });
+  if (hot && u > n-1) o += k.pull.map(([x,y,dx,dy]) => { const l = Math.hypot(dx,dy), ux = dx/l, uy = dy/l, X = x+dx, Y = y+dy; return `<path d="M${x} ${y}L${X} ${Y}" stroke="var(--hot)" stroke-width="11"/><path d="M${F(X+ux*24)} ${F(Y+uy*24)}L${F(X-uy*19)} ${F(Y+ux*19)}L${F(X+uy*19)} ${F(Y-ux*19)}Z" fill="var(--hot)"/>`; }).join('');
+  return o;
+}
+const inBar = (k,c) => { const v = k.upright ? c.x : c.y; return v > k.bar[0] && v < k.bar[1]; };
+
+const all = KNOTS.map(build);
+window.knotCheck = all;
+
+$('jobs').innerHTML = all.map(k => `<a href="#${k.id}"><span>${k.job}</span><b>${k.name}</b></a>`).join('');
+$('words').innerHTML = WORDS.map(w => { const r = { w:26, p:w.p, ...trace(w.p) }, X = crossings([r]), h = w.hot.map(r.toS); return `<figure><svg viewBox="0 0 460 220" aria-hidden="true">${strip(r,0,r.L,h)}${X.map(c=>strip(r,c.over[1]-22,c.over[1]+22,h,false,1.5)).join('')}</svg><figcaption><h3>${w.name}</h3><p>${w.text}</p></figcaption></figure>`; }).join('');
+
+$('knots').innerHTML = all.map(k => `<section class="knot" id="${k.id}">
+<div class="stage"><div><svg id="${k.id}-art" viewBox="0 0 600 440" role="img" aria-label="Diagram of the ${k.name.toLowerCase()}"></svg>
+<div class="ctl"><button id="${k.id}-play" type="button">Tie it</button><input id="${k.id}-slide" type="range" min="0" max="${k.steps.length}" step="0.01" value="${k.steps.length}" aria-label="Move through tying the ${k.name.toLowerCase()}"></div>
+<p class="now" id="${k.id}-now"></p></div></div>
+<div class="tell"><h2>${k.name}</h2><p class="job">${k.about}</p>
+<ol>${k.steps.map((s,i) => `<li><button type="button" data-k="${k.id}" data-i="${i}"><svg viewBox="0 0 600 440" aria-hidden="true">${draw(k, i+1, true, true)}</svg><span><b>${s[0]}</b>${s[1]}</span></button></li>`).join('')}</ol>
+<dl>${k.facts.map(([a,b]) => `<dt${a==='Watch out'?' class="warn"':''}>${a}</dt><dd>${b}</dd>`).join('')}</dl></div></section>`).join('');
+
+const live = {};
+for (const k of all) {
+  const n = k.steps.length, art = $(k.id+'-art'), slide = $(k.id+'-slide'), play = $(k.id+'-play'), now = $(k.id+'-now');
+  const rows = [...document.querySelectorAll(`[data-k="${k.id}"]`)];
+  let u = n, raf = 0, last = 0, goal = n, rest = 0;
+  const show = (done) => {
+    art.innerHTML = draw(k, u, !done);
+    slide.value = u;
+    const i = Math.min(n-1, Math.max(0, Math.ceil(u-.001)-1));
+    rows.forEach((b,j) => !done && j === i ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'));
+    now.textContent = done ? 'The finished knot' : k.steps[i][0];
+    slide.setAttribute('aria-valuetext', now.textContent);
+  };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; play.textContent = 'Tie it'; };
+  const tick = t => {
+    const dt = Math.min(50, t-last); last = t;
+    if (rest > 0) rest -= dt; else {
+      const before = Math.floor(u+1e-6); u = Math.min(goal, u + dt/1900);
+      if (Math.floor(u+1e-6) > before && u < goal) { u = Math.floor(u+1e-6); rest = 650; }
+      show(false);
+    }
+    if (u >= goal) return stop();
+    raf = requestAnimationFrame(tick);
+  };
+  const run = (from, to) => { stop(); u = from; goal = to; rest = 0; if (calm.matches) { u = to; return show(false); } play.textContent = 'Pause'; last = performance.now(); raf = requestAnimationFrame(tick); };
+  play.onclick = () => { if (raf) return stop(); if (calm.matches) return run(0, u >= n ? 1 : Math.floor(u)+1); run(u >= n ? 0 : u, n); };
+  slide.oninput = () => { stop(); u = +slide.value; show(false); };
+  rows.forEach((b,i) => b.onclick = () => run(i, i+1));
+  show(true);
+}
+
+const bow = all.find(k => k.id === 'bowline'), hero = $('hero');
+hero.innerHTML = draw(bow, 5, false);
+}
+</script>
+</body>
+</html>
